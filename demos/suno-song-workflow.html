@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171514">
+  <meta name="description" content="小陈的原创歌曲 MV。播放《Claude 解封歌》的成片和原歌曲，查看从歌词到代码动画的制作过程。">
+  <title>Claude 解封歌｜一格造物所</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #171514;
+      --surface: #241c19;
+      --cream: #f5ebe1;
+      --quiet: #c7b8ae;
+      --ember: #ef9c7c;
+      --line: #695148;
+      --sans: system-ui, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      --display: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background: radial-gradient(ellipse 54rem 33rem at 80% 2%, #35241d 0, transparent 73%), var(--ink);
+      font: 1rem/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-underline-offset: .28em; }
+    a:hover { color: var(--ember); }
+    a:focus-visible, audio:focus-visible, video:focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(72rem, calc(100% - 4rem)); margin-inline: auto; }
+    .mast {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 1.3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark { font-weight: 760; letter-spacing: .06em; }
+    .return { font-size: .875rem; color: var(--quiet); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(14rem, .84fr) minmax(0, 1.16fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: clamp(3rem, 7vw, 6.5rem) 3rem;
+    }
+    .creator { margin: 0 0 1rem; color: var(--ember); font-size: .875rem; font-weight: 740; }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font: 750 clamp(3.45rem, 8.05vw, 6.75rem)/.96 var(--display);
+      letter-spacing: -.055em;
+    }
+    h1 span { display: block; }
+    .summary { max-width: 24rem; margin-top: 1.55rem; color: var(--quiet); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.1rem; margin-top: 1.7rem; }
+    .actions a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 640; font-size: .925rem; }
+    .actions .primary {
+      padding: .36rem .8rem;
+      background: var(--ember);
+      color: #231711;
+      border: 1px solid var(--ember);
+      border-radius: 3px;
+      text-decoration: none;
+    }
+    .actions .primary:hover { background: var(--cream); border-color: var(--cream); }
+    .screen {
+      margin: 0;
+      border: 1px solid var(--line);
+      box-shadow: 0 1.45rem 3.7rem #120c0abb;
+      background: #151210;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #11100f;
+      object-fit: contain;
+    }
+    figcaption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: .68rem 1rem;
+      gap: .75rem;
+      color: var(--quiet);
+      font-size: .8rem;
+      border-top: 1px solid var(--line);
+    }
+    figcaption span:first-child { color: var(--cream); font-weight: 650; }
+    .record, .workflow {
+      display: grid;
+      grid-template-columns: minmax(12rem, .56fr) minmax(0, 1.44fr);
+      gap: clamp(1.35rem, 4.4vw, 4.5rem);
+      border-top: 1px solid var(--line);
+      padding-block: clamp(1.9rem, 4vw, 3rem);
+    }
+    h2 { font: 720 clamp(1.85rem, 3.3vw, 2.6rem)/1.2 var(--display); }
+    .section-title p { margin-top: .45rem; color: var(--quiet); font-size: .875rem; }
+    .record audio { align-self: center; width: 100%; height: 3.4rem; }
+    .workflow ol { margin: 0; padding-inline-start: 1.6rem; }
+    .workflow li { padding-inline-start: .55rem; }
+    .workflow li::marker { color: var(--ember); font-variant-numeric: tabular-nums; }
+    .workflow li + li { margin-top: 1.2rem; border-top: 1px solid #51403a; padding-top: 1.2rem; }
+    .workflow h3 { font-size: 1rem; font-weight: 750; }
+    .workflow li p { margin-top: .22rem; color: var(--quiet); max-width: 42rem; font-size: .94rem; }
+    .credits {
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .5rem 1.2rem;
+      padding-block: 1.25rem 2.5rem;
+      font-size: .8rem;
+      color: var(--quiet);
+    }
+    .credits strong { color: var(--cream); }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero { grid-template-columns: 1fr; gap: 1.75rem; padding-block: 2.5rem 2rem; }
+      h1 { font-size: clamp(3.3rem, 11vw, 5.9rem); }
+      h1 span { display: inline; }
+      .summary { margin-top: .9rem; }
+      .actions { margin-top: .85rem; }
+      .record, .workflow { grid-template-columns: 1fr; }
+      .record { gap: .9rem; }
+    }
+    @media (max-width: 360px) {
+      h1 span { display: block; }
+      .mast { font-size: .875rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast wrap">
+    <a class="wordmark" href="../index.html">一格造物所</a>
+    <a class="return" href="../index.html#project-xiaochen">返回小陈老师系列</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="work-title">
+      <div>
+        <p class="creator">小陈今天学AI了吗</p>
+        <h1 id="work-title">Claude <span>解封歌</span></h1>
+        <p class="summary">Claude 账号被封的第一天，我写了首歌。用 Suno 做歌，再用代码动画和逐字歌词把申诉过程剪成 MV。</p>
+        <div class="actions">
+          <a class="primary" id="watch-mv" href="#music-video">播放 MV</a>
+          <a href="#workflow">制作流程</a>
+        </div>
+      </div>
+      <figure class="screen" id="music-video">
+        <video controls playsinline preload="metadata" poster="../video/mobile/video-xiaochen-claude-song.jpg" aria-label="Claude 解封歌原创 MV" src="../video/mobile/video-xiaochen-claude-song.mp4">
+          <a href="../video/xiaochen-claude-song.mp4">打开 MV 文件</a>
+        </video>
+        <figcaption><span>原创歌曲 MV</span><span>2 分 20 秒</span></figcaption>
+      </figure>
+    </section>
+    <section class="record" aria-labelledby="record-title">
+      <div class="section-title">
+        <h2 id="record-title">原歌曲</h2>
+        <p>MV 剪辑前的完整音轨 · 约 2 分 26 秒</p>
+      </div>
+      <a href="../video/xiaochen-claude-song.mp4">观看原声 MV</a>
+    </section>
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-title"><h2 id="workflow-title">从歌词到 MV</h2></div>
+      <ol>
+        <li>
+          <h3>先写故事，再写副歌</h3>
+          <p>把账号验证、收到通知和提交申诉写成几段短词，用一句反复出现的副歌把故事串起来。</p>
+        </li>
+        <li>
+          <h3>在 Suno 试听不同版本</h3>
+          <p>在 Custom 模式填入歌词，用 Styles 描述节奏、乐器和唱法。对照试听进歌时机、咬字和结尾，再选定用于剪辑的版本。</p>
+        </li>
+        <li>
+          <h3>按原曲时间轴制作画面</h3>
+          <p>把歌词对齐到音轨，用代码动画做账号状态、逐字排版和印章，再加入提示音与打字音效。</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="credits wrap">
+    <strong>原帖与制作参考</strong>
+    <a href="https://www.douyin.com/video/7711756785371106610" target="_blank" rel="noopener">小陈的抖音原帖</a>
+    <a href="https://help.suno.com/en/articles/2415873" target="_blank" rel="noopener">Suno 官方 · 自定义歌词</a>
+    <a href="https://help.suno.com/en/articles/2417409" target="_blank" rel="noopener">Suno 官方 · 复用提示词</a>
+  </footer>
+  <script>
+    const players = [...document.querySelectorAll('video, audio')];
+    document.querySelector('#watch-mv').addEventListener('click', () => {
+      players[0].play().catch(() => {});
+    });
+    for (const player of players) {
+      player.addEventListener('play', () => {
+        for (const other of players) {
+          if (other !== player) other.pause();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

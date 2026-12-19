@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee9df"><meta name="description" content="试用滚动联动、指针追光、开关反馈、弹簧回位和流光描边。">
+<title>动效配方｜一格造物所</title>
+<link rel="stylesheet" href="motion-recipes.css">
+<script src="vendor/anime-4.2.2.umd.min.js" defer></script><script src="motion-recipes.js" defer></script>
+</head><body>
+<header class="mast"><a href="../index.html#web">一格造物所</a><nav aria-label="页面导航"><a href="#tests">试动效</a><a href="#sources">原站</a></nav><a href="../index.html#web">返回展厅 ↗</a></header>
+<main>
+<section class="intro" aria-labelledby="page-title">
+<div class="intro-copy"><p>网页动效 / 交互试验</p><h1 id="page-title">动效<br>配方<span>。</span></h1><p class="intro-note">滚动、移动指针、拨开关、拖动再松手。五种效果，每种都可以亲手试。</p><a class="ink-btn" href="#tests">开始实测 <span aria-hidden="true">↓</span></a></div>
+<div class="intro-art" aria-hidden="true"><img src="../art/sound-of-celadon.jpg" alt="" fetchpriority="high"></div>
+</section>
+<section class="workbench" id="tests" aria-labelledby="tests-title">
+<div class="workbench-heading"><h2 id="tests-title">选择一种效果</h2><p>用鼠标、触屏或键盘操作。</p></div>
+<div class="workbench-grid">
+<div class="effect-picks" aria-label="动效选择">
+<button type="button" data-effect="scroll" aria-pressed="true" aria-controls="effect-scroll"><strong>滚动联动</strong><small>Motion Sites</small></button>
+<button type="button" data-effect="spotlight" aria-pressed="false" aria-controls="effect-spotlight"><strong>指针追光</strong><small>React Bits</small></button>
+<button type="button" data-effect="switch" aria-pressed="false" aria-controls="effect-switch"><strong>开关反馈</strong><small>Uiverse</small></button>
+<button type="button" data-effect="spring" aria-pressed="false" aria-controls="effect-spring"><strong>弹簧回位</strong><small>Anime.js</small></button>
+<button type="button" data-effect="edge" aria-pressed="false" aria-controls="effect-edge"><strong>流光描边</strong><small>Aceternity UI</small></button>
+</div>
+<div class="stages">
+<section class="stage" id="effect-scroll" aria-labelledby="scroll-label">
+  <div class="stage-heading"><h3 id="scroll-label">画面跟着进度走</h3><p>滚动本页，或用滑杆控制镜头从全景推入局部。</p></div>
+  <div id="scroll-art" class="scroll-art">
+    <img src="../art/car.png" alt="岬光 GT 概念车停在海岬公路上">
+    <div class="scene-type"><strong>岬光 GT</strong><span id="shot-label">海岸全景</span></div>
+  </div>
+  <div class="sliders"><label for="scrub">镜头进度</label><input id="scrub" type="range" min="0" max="100" value="0"><output id="scrub-value" for="scrub">0%</output></div>
+  <button type="button" class="sub-btn" id="reconnect">跟随页面滚动</button>
+</section>
+<section class="stage" id="effect-spotlight" aria-labelledby="spotlight-label" hidden>
+  <div class="stage-heading"><h3 id="spotlight-label">让光停在你指的地方</h3><p>移过卡片看光斑。点击或按回车可以打开原图。</p></div>
+  <div class="spot-group"><a class="spot" href="../art/cape-in-paper.jpg" target="_blank" rel="noopener"><img src="../art/cape-in-paper.jpg" alt=""><span>分层纸雕 ↗</span></a><a class="spot" href="../art/cape-in-bricks.jpg" target="_blank" rel="noopener"><img src="../art/cape-in-bricks.jpg" alt=""><span>积木微缩 ↗</span></a></div>
+</section>
+<section class="stage" id="effect-switch" aria-labelledby="switch-label" hidden>
+  <div class="stage-heading"><h3 id="switch-label">一拨，桌灯亮了</h3><p>留意拨片、光晕和文字状态怎样同时变化。</p></div>
+  <div class="switch-art" id="switch-art"><div class="lamp" aria-hidden="true"><span></span></div><div class="lamp-caption"><strong id="power-state" aria-live="polite">桌灯已关闭</strong><button type="button" role="switch" id="power" aria-checked="false" aria-label="桌灯开关"><span></span></button></div></div>
+</section>
+<section class="stage" id="effect-spring" aria-labelledby="spring-label" hidden>
+  <div class="stage-heading"><h3 id="spring-label">松手，看弹簧回位</h3><p>向右拉住再松手，或用键盘调整位移。阻尼可以切换。</p></div>
+  <div class="spring-stage"><div class="rail"><div id="spring-orb" class="orb"><span>拉</span></div><span class="end-line" aria-hidden="true"></span></div><input id="spring-pull" type="range" value="0" min="0" max="100" aria-label="弹簧拉伸幅度"><div class="spring-tools"><label>手感 <select id="spring-feel"><option value="soft">轻弹</option><option value="firm">紧实</option></select></label> <button type="button" class="sub-btn" id="spring-play">试一次回弹</button><output id="spring-status" aria-live="polite">已回到起点</output></div></div>
+</section>
+<section class="stage" id="effect-edge" aria-labelledby="edge-label" hidden>
+  <div class="stage-heading"><h3 id="edge-label">把亮点引向按钮</h3><p>切换流光，比较有动效和静止时的边缘。</p></div>
+  <div class="edge-stage"><button id="edge-btn" type="button" aria-pressed="true"><span id="edge-state">流光运转中</span></button></div>
+</section>
+</div></div>
+</section>
+</main>
+<footer class="source" id="sources"><h2>原视频与参考组件</h2><p><a href="https://www.douyin.com/video/7667416314029411594">AI教练振轩原视频 ↗</a></p><nav aria-label="参考组件原站"><a href="https://www.motionsites.ai/lesson/build-animated-website-with-ai">Motion Sites</a><a href="https://reactbits.dev/components/spotlight-card">React Bits · Spotlight Card</a><a href="https://uiverse.io/">Uiverse</a><a href="https://animejs.com/documentation/easing/spring/">Anime.js · Spring</a><a href="https://ui.aceternity.com/components/moving-border">Aceternity UI · Moving Border</a></nav></footer>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>折射室｜Three.js 交互样例</title><style>
+*{box-sizing:border-box}body{margin:0;background:#141915;color:#e6ead4;font:16px/1.6 "Microsoft YaHei",sans-serif}a{color:inherit}.shell{max-width:1290px;margin:auto;padding:0 42px}header{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #85907888}header a{text-decoration:none}main{display:grid;grid-template-columns:minmax(280px, .68fr) 1.35fr;align-items:center;min-height:680px;gap:52px}.kicker{font:14px/1.5 Georgia,serif;letter-spacing:.2em;color:#d8ae7b}h1{font:clamp(4rem,8vw,7.5rem)/1 SimSun,serif;margin:12px 0 28px;letter-spacing:-.06em}p{max-width:31em;color:#b8c2a9}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 14px}button{background:#1e2b21;color:inherit;font:inherit;border:1px solid #74866b;padding:7px 13px;cursor:pointer}button[aria-pressed=true],button:hover{background:#dfdebc;color:#132219}button:focus-visible,canvas:focus-visible,a:focus-visible{outline:2px solid #e9b780;outline-offset:3px}.viewport{position:relative;height:555px;border:1px solid #72806377;background:radial-gradient(ellipse at center,#315945,#19251a 64%,#161e16);overflow:hidden}.viewport canvas{width:100%;height:100%;display:block;touch-action:pan-y}.viewport .motion-guide{position:absolute;bottom:12px;right:19px;font-size:.8rem;color:#ccd7bd;pointer-events:none}.viewport[data-webgl="fallback"]{background:linear-gradient(#16201974,#161b1649),url('../art/showroom-ocean.webp') center/cover}footer{border-top:1px solid #85907888;padding:24px 0;color:#b8c2a9;font-size:.85rem}@media(max-width:830px){.shell{padding:0 22px}main{grid-template-columns:1fr;padding:40px 0 30px;gap:20px}.viewport{height:400px}}@media(max-width:450px){.viewport{height:330px}}
+</style><div class="shell"><header><strong>一格造物所</strong><a href="tidal-specimen.html">潮汐标本室 ↗</a></header>
+<main><section><span class="kicker">SURFACE & LIGHT</span><h1>折射室</h1><p>同一张海面图，三种曲面。把纹理贴到几何体上，再用侧光观察它怎样折叠。</p><div class="actions" aria-label="选择形状"><button aria-pressed="true" data-shape="0">潮环</button><button aria-pressed="false" data-shape="1">浪结</button><button aria-pressed="false" data-shape="2">切片</button></div><output id="state" aria-live="polite">潮环 · 观察环形曲面上连续的海面纹理。</output></section><div class="viewport" data-webgl="loading"><span class="motion-guide">拖动或使用方向键旋转</span></div></main>
+<footer><a href="https://threejs.cc/topic/open-source/">案例来源与开源专题</a>　<a href="https://threejs.org/examples/#webgl_geometries">Three.js 几何体原例</a></footer></div>
+<script src="vendor/three-0.160.1.min.js"></script><script src="vendor/ocean-texture.js"></script><script>
+const view=document.querySelector('.viewport'), controls=[...document.querySelectorAll('[data-shape]')], state=document.querySelector('#state');
+const copy=['潮环 · 观察环形曲面上连续的海面纹理。','浪结 · 观察纹理如何沿交叠路径流动。','切片 · 观察同一纹理在折面上的明暗差异。'];
+let renderer;
+try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true})}catch(error){view.dataset.webgl='fallback';view.querySelector('.motion-guide').textContent='此浏览器显示纹理预览'}
+if(renderer){
+  const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(34,1,.1,50), meshGroup=new THREE.Group();
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  camera.position.set(0,0,9.8);scene.add(meshGroup);
+  scene.add(new THREE.HemisphereLight(0xf4ead9,0x294232,2.4));
+  const light=new THREE.DirectionalLight(0xf9e0a7,3.3);light.position.set(-2,3,4);scene.add(light);
+  const material=new THREE.MeshStandardMaterial({color:0xa3d2bc,roughness:.41,metalness:.23});
+  const geometries=[new THREE.TorusGeometry(1.22,.54,40,128),new THREE.TorusKnotGeometry(1.02,.38,128,22,2,3),new THREE.IcosahedronGeometry(1.62,1)];
+  const mesh=new THREE.Mesh(geometries[0],material);meshGroup.add(mesh);meshGroup.rotation.set(.35,-.34,-.42);
+  const textureImage=new Image();
+  textureImage.onload=()=>{const tex=new THREE.CanvasTexture(Object.assign(document.createElement('canvas'),{width:1024,height:640}));tex.image.getContext('2d').drawImage(textureImage,0,0,1024,640);tex.colorSpace=THREE.SRGBColorSpace;material.map=tex;material.needsUpdate=true;view.dataset.texture='ready'};
+  textureImage.src=window.oceanTexture;
+  view.prepend(renderer.domElement);renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('aria-label','三维海面。方向键旋转。');
+  function resize(){const {width,height}=view.getBoundingClientRect();camera.aspect=width/height;camera.position.z=width/height<1?11.5:9.8;camera.updateProjectionMatrix();renderer.setSize(width,height,false)}
+  new ResizeObserver(resize).observe(view);resize();
+  let drag=null;
+  renderer.domElement.onpointerdown=e=>{drag=[e.clientX,e.clientY];renderer.domElement.setPointerCapture(e.pointerId)};
+  renderer.domElement.onpointermove=e=>{if(!drag)return;meshGroup.rotation.y+=(e.clientX-drag[0])*.012;meshGroup.rotation.x+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY]};
+  renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>{drag=null};
+  renderer.domElement.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();if(e.key==='ArrowLeft'||e.key==='ArrowRight')meshGroup.rotation.y+=e.key==='ArrowRight'?.18:-.18;else meshGroup.rotation.x+=e.key==='ArrowUp'?.18:-.18;view.dataset.rotated='yes'};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  renderer.setAnimationLoop(()=>{if(!drag&&!reduce.matches)meshGroup.rotation.y+=.003;renderer.render(scene,camera)});
+  controls.forEach((b,i)=>{b.onclick=()=>{mesh.geometry=geometries[i];controls.forEach((button,j)=>button.setAttribute('aria-pressed',i===j));state.textContent=copy[i];view.dataset.shape=String(i)}});
+  view.dataset.webgl='ready';
+}else{controls.forEach(b=>b.disabled=true)}
+</script></html>

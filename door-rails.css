@@ -1,0 +1,17 @@
+/* Move the existing doors, not the catalog they open. */
+.door-tools{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.door-tools button{appearance:none;border:1px solid #ffffff26;background:#141923;color:#e3e4e8;border-radius:100px;padding:4px 11px;min-height:32px;line-height:1.2;font:inherit;font-size:.78rem;cursor:pointer}
+.door-tools button:hover{border-color:#f7c1b9;color:#fff}
+.door-tools button:focus-visible,.door-lane:focus-visible{outline:2px solid #f7c1b9;outline-offset:2px}
+.door-track.door-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.door-track .door-lane{position:relative;display:flex;gap:10px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:auto;touch-action:auto;scroll-behavior:auto;scroll-snap-type:none;border-radius:11px;cursor:grab}
+.door-track .door-lane::-webkit-scrollbar{display:none}
+.door-track .door-lane.is-dragging,.door-track .door-lane.is-dragging .door{cursor:grabbing;user-select:none}
+.door-track .door-lane>.door{flex:0 0 clamp(150px,38%,420px);grid-column:auto!important;min-width:0;min-height:clamp(126px,16vw,195px);padding:14px 16px}
+.door-track .door-lane>.door img{pointer-events:none;user-select:none}
+.door-track .door-lane>.door:focus-visible{outline:2px solid #f7c1b9;outline-offset:-4px}
+.door-track .door-lane>.door:hover strong{color:#ffd8d1}
+.door-track .door-count{margin-bottom:4px}
+.door-track .door-description{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.door-tools{gap:7px}.door-tools button{min-height:36px}.door-tools a{font-size:.78rem}.door-track .door-lane>.door{flex-basis:clamp(147px,47%,240px);min-height:122px;padding:11px 12px}.door-track .door-lane>.door strong{font-size:clamp(18px,4.5vw,23px)}.door-track .door-lane{gap:8px}}
+@media(prefers-reduced-motion:reduce){.door-track .door-lane>.door,.door-track .door-lane>.door img{transition:none!important}}

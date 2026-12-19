@@ -1,0 +1,31 @@
+/* The page owns vertical scrolling. Only native sideways browsing remains inside mobile lists. */
+@media(min-width:681px){
+ .collection-index{max-height:none;overflow:visible}
+}
+@media(min-width:681px) and (max-height:660px){
+ .collection-index{position:static}
+}
+@media(max-width:680px){
+ .collection-index{overflow-x:auto;overflow-y:hidden;overscroll-behavior:auto;touch-action:auto}
+ #works .collection-index .shelf-film-jump{display:none}
+}
+.exhibit-header .exhibit-links .nav-film-jump{color:#ffd5c4;white-space:nowrap}
+.door-tools .directory-film-jump{
+ display:inline-flex;align-items:center;min-height:40px;padding:5px 13px;
+ color:#211813;background:#f4d7c3;border:1px solid #f4d7c3;border-radius:999px;
+ font-size:.87rem;font-weight:750;text-decoration:none;white-space:nowrap
+}
+.door-tools .directory-film-jump:hover{background:#fff2e7;border-color:#fff2e7;color:#211813}
+#work-sections{scroll-margin-top:12px}
+.work-shelves{min-width:0}
+#work-directory .shelf-film-jump{color:#f4c6b1;margin-top:6px}
+.work-browse-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin-top:15px}
+.work-browse-actions [hidden]{display:none!important}
+.work-browse-actions>a:last-child{color:#ffd5c4;text-underline-offset:4px}
+.door-tools .directory-film-jump:focus-visible{outline:2px solid #f4c6b1;outline-offset:3px}
+
+.group-overview-more{display:none}
+#work-directory[data-overview] .group-overview-more{display:flex;justify-content:flex-end;margin-top:12px}
+.group-overview-more a{font-size:.87rem}
+.collection-stage .screen.iframe iframe{pointer-events:none}
+#project-famous-paintings .product[data-type=video] .screen{aspect-ratio:16/9}

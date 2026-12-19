@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1410">
+<title>植间气候站 · 植物养护面板</title>
+<link rel="stylesheet" href="plant-climate-station.css">
+<script src="plant-climate-station.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <a class="brand" href="#overview"><span class="seed" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 植间气候站</a>
+  <div class="top-end"><span class="data"><i aria-hidden="true"></i>模拟观测</span><a class="source" href="https://v.douyin.com/5s9OqhMkwms/">设计参考 <span aria-hidden="true">↗</span></a></div>
+</header>
+<main id="overview">
+  <div class="page-head">
+    <div><p id="section-location">客厅东窗</p><h1>养护总览<span aria-hidden="true">.</span></h1></div>
+    <div class="range" role="group" aria-label="趋势日期范围">
+      <button type="button" data-range="7" aria-pressed="true">近 7 天</button>
+      <button type="button" data-range="30" aria-pressed="false">近 30 天</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="primary">
+      <section class="headline" aria-label="关键数据">
+        <article class="panel score">
+          <div class="tile-head"><h2>长势指数</h2><span class="badge" id="score-state">状态稳定</span></div>
+          <div class="measure"><div id="score-digits" class="digits" role="img" aria-label="78"></div><span class="unit">/ 100</span></div>
+          <div class="history-label"><span id="score-delta">较周期起始 +6</span><span id="score-period">近 7 天</span></div>
+          <canvas id="score-chart" class="score-chart" aria-label="长势指数点阵图" role="img"></canvas>
+        </article>
+        <article class="panel temp">
+          <div class="tile-head"><h2>环境温度</h2><span class="thermo" aria-hidden="true">°</span></div>
+          <div class="measure"><div id="temp-digits" class="digits" role="img" aria-label="24"></div><span class="unit">°C</span></div>
+          <div class="scale" aria-hidden="true"><div class="ticks"></div><span id="temp-needle"></span></div>
+          <div class="temp-foot"><span id="temp-state">温度适宜</span><span id="temp-band">建议 20–27°C</span></div>
+        </article>
+      </section>
+      <section class="observations" aria-labelledby="observations-title">
+        <div class="section-heading"><h2 id="observations-title">生长条件</h2><p>选择指标查看变化</p></div>
+        <div class="metric-list" id="metric-list" role="group" aria-label="生长条件指标"></div>
+        <article class="panel trend">
+          <div class="trend-head">
+            <div><h3 id="trend-title">土壤水分</h3><p id="trend-context"></p></div>
+            <span class="current" id="trend-current"></span>
+          </div>
+          <canvas id="trend-chart" aria-label="趋势折线图" role="img"></canvas>
+        </article>
+      </section>
+    </div>
+    <aside class="library" aria-labelledby="plants-title">
+      <div class="section-heading"><h2 id="plants-title">我的植物</h2><p>3 株</p></div>
+      <article class="panel plant" id="plant-card">
+        <div class="plant-picture">
+          <img id="plant-image" src="plant-assets/monstera.webp" alt="龟背竹盆栽" width="510" height="1024">
+          <span id="plant-position" class="plant-position">客厅东窗</span>
+        </div>
+        <div class="plant-info">
+          <div class="plant-name"><div><h3 id="plant-name">龟背竹</h3><p id="plant-latin" lang="la">Monstera deliciosa</p></div><span id="plant-state" class="badge"></span></div>
+          <div class="care"><span id="care-title"></span><p id="care-text"></p></div>
+        </div>
+      </article>
+      <div class="plant-picker" id="plant-picker" role="group" aria-label="切换植物"></div>
+    </aside>
+  </div>
+  <p class="sr-only" id="selection" role="status" aria-live="polite"></p>
+</main>
+</div>
+</body>
+</html>

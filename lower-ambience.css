@@ -1,0 +1,39 @@
+/* The works light the rooms without placing moving imagery behind long reads. */
+main [data-lower-ambience]{position:relative;isolation:isolate;--room-base:#0d131c;--room-color:40 62 83;--room-opacity:.60;--room-cover:.72;background-color:var(--room-base)}
+main [data-lower-ambience="onset"]{--room-base:#141a25;--room-color:87 69 105;--room-opacity:.68;--room-cover:.63}
+main [data-lower-ambience="feature"]{--room-base:#101823;--room-color:41 86 104;--room-opacity:.68;--room-cover:.65}
+main [data-lower-ambience="catalog"]{--room-base:#111824;--room-color:46 73 105;--room-opacity:.55;--room-cover:.78}
+main [data-lower-ambience="screening"]{--room-base:#111722;--room-color:86 58 75;--room-opacity:.58;--room-cover:.71}
+main [data-lower-ambience="scene"]{--room-base:#101924;--room-color:48 93 115;--room-opacity:.62;--room-cover:.69}
+main [data-lower-ambience="outro"]{--room-base:#171a24;--room-color:103 74 86;--room-opacity:.5;--room-cover:.77}
+.lower-field{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.lower-field-frame{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 75% 22%,rgb(var(--room-color)/.45),transparent 65%),linear-gradient(135deg,var(--room-base),#121b28)}
+:is(#works,#video)>.lower-field>.lower-field-frame{position:sticky;top:var(--mast,75px);height:min(79svh,720px);width:100%}
+.lower-field-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,rgb(10 15 23/var(--room-cover)) 0%,#0b101760 52%,#0a0f1850 100%),linear-gradient(180deg,var(--room-base),transparent 24%,transparent 57%,var(--room-base));z-index:1}
+.lower-field-image{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);max-width:none;object-fit:cover;object-position:58% 44%;opacity:0;filter:blur(17px) brightness(.8) saturate(1.14);transform:scale(1.035);transition:opacity .52s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
+.lower-field-image.is-lit{opacity:var(--room-opacity);transform:scale(1.005)}
+#new-works>.lower-field,#experiment>.lower-field,#premiere>.lower-field{border-radius:clamp(13px,2.1vw,24px);overflow:hidden}
+#new-works[data-lower-ambience],#experiment[data-lower-ambience],#premiere[data-lower-ambience]{border-radius:clamp(13px,2.1vw,24px);--room-cover:.66}
+#new-works[data-lower-ambience]{padding-inline:clamp(14px,2.45vw,34px);margin-block-start:clamp(10px,2vw,28px)}
+#experiment[data-lower-ambience],#premiere[data-lower-ambience]{padding-inline:clamp(14px,2.45vw,34px)}
+#works[data-lower-ambience] .directory{border-top-color:#b6c9e630}
+#custom[data-lower-ambience] .custom-form{background:#111824ea;border-color:#adb4c241;box-shadow:0 18px 40px #06091040}
+:is(#works,#video)[data-lower-ambience] .group+.group{border-top-color:#adc4e42a}
+:is(#works,#video)[data-lower-ambience] .collection-index{background:#101824ec}
+.has-ambience :is(.fresh-kicker,.catalog-kicker,.eyebrow){color:#efc7b2}
+@media (hover:hover) and (pointer:fine){
+ .fresh-grid a img,.chapters figure img{transition:transform .28s var(--hover-ease,ease),filter .28s var(--hover-ease,ease)}
+ .fresh-grid a:hover img,.chapters figure:hover img{transform:scale(1.035);filter:brightness(1.11) saturate(1.055)}
+ .fresh-story:hover h3,.chapters figure:hover h3{color:#ffdacc}
+ .chapters figure{overflow:hidden;border-radius:10px;transition:box-shadow .26s var(--hover-ease,ease)}
+ .chapters figure:hover{box-shadow:0 12px 30px #05090e55}
+}
+@media(max-width:640px){
+ .lower-field-image{filter:blur(13px) brightness(.83) saturate(1.12)}
+ .lower-field-frame::after{background:linear-gradient(100deg,#0a121c9c,#0b101758 72%),linear-gradient(180deg,var(--room-base),transparent 25%,transparent 56%,var(--room-base))}
+ :is(#works,#video)>.lower-field>.lower-field-frame{height:min(72svh,570px)}
+ #new-works[data-lower-ambience],#experiment[data-lower-ambience],#premiere[data-lower-ambience]{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lower-field-image,.fresh-grid a img,.chapters figure,.chapters figure img{transition:none!important;transform:none!important}
+}

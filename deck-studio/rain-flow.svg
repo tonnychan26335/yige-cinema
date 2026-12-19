@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">倒放一场雨：你敲的节奏，最后会回来</title>
+<desc id="desc">敲窗留下节奏，向左拖动让城市倒回四十二秒，最后走进钟面听见原来的节奏。虚线标记首尾节奏呼应，不代表互动会重置。</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#ffa58e" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" fill="#101822"/>
+<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<text x="76" y="92" fill="#ffa58e" font-size="19" letter-spacing="5">一格造物所 / 互动电影</text>
+<text x="74" y="186" fill="#fbf3e8" font-size="60" font-weight="700">你敲的节奏，最后会回来。</text>
+<path d="M186 296H473 M581 296H868" stroke="#ffa58e" opacity=".8" stroke-width="2" marker-end="url(#arrow)"/>
+<g fill="#ffa58e">
+<circle cx="132" cy="296" r="45"/><circle cx="527" cy="296" r="45"/><circle cx="922" cy="296" r="45"/>
+</g>
+<g fill="#271613" font-size="29" text-anchor="middle" font-weight="700">
+<text x="132" y="307">1</text><text x="527" y="307">2</text><text x="922" y="307">3</text>
+</g>
+<g fill="#fbf3e8" font-size="31" font-weight="700">
+<text x="86" y="389">敲响车窗</text><text x="481" y="389">向左拖动</text><text x="876" y="389">走进钟面</text>
+</g>
+<g fill="#c6d3de" font-size="22">
+<text x="86" y="433">留下你自己的节奏。</text><text x="481" y="433">看城市倒回 42 秒。</text><text x="876" y="433">听见同一段节奏。</text>
+</g>
+<path d="M132 469V496Q132 529 171 529H596 M922 469V496Q922 529 883 529H596" stroke="#ffa58e" fill="none" stroke-width="1.8" stroke-dasharray="5 7"/>
+<rect x="415" y="508" width="224" height="40" rx="20" fill="#151f2c" stroke="#a46a5c"/>
+<text x="527" y="535" text-anchor="middle" fill="#ffbca9" font-size="19" letter-spacing="3">同一段节奏</text>
+<text x="76" y="618" fill="#aebdca" font-size="16" letter-spacing="3">《倒放一场雨》 · 交互流程</text>
+</g>
+</svg>

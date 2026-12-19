@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An original interactive outdoor-equipment catalogue from Field Supply."><meta name="theme-color" content="#fffdf4">
+<title>All Equipment — Field Supply</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#catalog">Skip to equipment</a>
+<header class="head" id="top">
+  <div class="nav">
+    <a href="#top" class="brand" aria-label="Field Supply home"><svg viewBox="0 0 36 30" aria-hidden="true"><path d="M2 29 16.8 3 22.4 12.9 26.7 5.6 35 20H24.6L18.8 10 8 29H2Zm10.1 0 6.7-11.6L25.5 29H12.1Z" fill="currentColor"/></svg><span>field<span>supply.</span></span></a>
+    <nav aria-label="Main" class="nav-links"><a href="#catalog" data-filter="all">Shop all</a><a href="#catalog" data-filter="packs">Packs</a><a href="#catalog" data-filter="shelter">Shelter</a><a href="#catalog" data-filter="camp">Camp kitchen</a><a href="#catalog" data-filter="layer">Layers</a><a href="#field-notes">Field notes</a></nav>
+    <div class="nav-end"><button class="bag-icon icon-button" data-open-kit aria-label="Open your kit"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5.5 7.5h13l1 13h-15l1-13Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg><span class="counter" data-count>0</span></button><button class="solid nav-cta" data-open-kit>Build your kit</button></div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <div><p class="eyebrow">Good gear. Longer days outside.</p><h1 id="hero-title">Shop All Equipment</h1><p class="lede">Packs, shelter and trail essentials for getting a little further from the everyday.</p></div>
+        <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="query" placeholder="Search backpacks, tents, headlamps…" aria-label="Search equipment" autocomplete="off"></label>
+      </div>
+      <ul class="tiles" id="tiles" aria-label="Equipment categories"></ul>
+    </div>
+  </section>
+  <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+    <div class="filters"><div class="wrap filters-in"><h2 class="sr" id="catalog-title">Equipment catalogue</h2><div id="chips" class="chips" aria-label="Filter equipment"></div><label class="sort"><span class="sr">Sort equipment</span><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A–Z</option></select></label></div></div>
+    <p id="status" class="sr" role="status"></p><div class="sections" id="results"></div>
+  </section>
+  <section class="notes" id="field-notes"><div class="wrap notes-in"><div><p class="eyebrow">The Field Supply philosophy</p><h2>Take less.<br>Stay out longer.</h2></div><div><p>There’s no perfect kit. There’s the one that gets you out the door, gets used for years and comes home with a story.</p><a class="solid lime" href="#catalog" data-filter="all">Explore the catalogue</a></div></div></section>
+</main>
+<footer><div class="wrap footer-in"><div><a href="#top" class="brand">fieldsupply.</a><p>Equipment for life off the pavement.</p></div><div><span>Fictional design demo. No orders or payments.</span><a href="../index.html">Back to the design collection</a></div></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="detail-box"><button class="close icon-button" data-dismiss aria-label="Close product details">×</button><div id="detail-body"></div></div></dialog>
+<dialog id="kit" class="drawer" aria-labelledby="kit-title"><div class="drawer-frame"><div class="drawer-head"><div><p class="eyebrow">Field checklist</p><h2 id="kit-title">Your trail kit</h2></div><button class="close icon-button" data-dismiss aria-label="Close your kit">×</button></div><div id="kit-items" class="kit-items"></div><div class="drawer-foot"><div><strong>Estimated total</strong><strong id="kit-total">$0</strong></div><button class="solid lime" id="export-kit">Download checklist</button><p>This is a demo. No checkout or charges.</p></div></div></dialog>
+<div id="notify" class="notify" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b2a"><meta name="description" content="原创灯塔场景与可切换晨昏、可重播开场的交互航线展示。">
+<title>夜航信标｜一格造物所</title>
+<link rel="stylesheet" href="night-beacon.css"><script src="night-beacon.js" defer></script>
+</head><body>
+<header class="topline"><a href="../index.html#web" class="brand"><span aria-hidden="true"></span>夜航信标</a><nav aria-label="页面导航"><a href="#route">航线演示</a><a href="#credits">设计来源</a></nav><a class="back" href="../index.html#web">回到展厅 ↗</a></header>
+<main>
+<section class="hero" id="beacon" data-time="blue" aria-labelledby="title">
+<div class="landscape" aria-hidden="true"><img id="beacon-image" src="../art/night-beacon.webp" alt="" fetchpriority="high"><div class="light" id="lamp-position"><span></span></div></div>
+<div class="hero-wrap">
+  <div class="hero-copy">
+    <p class="kicker" data-arrive>沿岸航标观察</p>
+    <h1 id="title" data-arrive>跟着光，<br>驶进海湾。</h1>
+    <p id="weather" data-arrive>日落后的蓝调时刻，海与天只剩下两层蓝色。</p>
+    <div class="hero-actions" data-arrive><a class="primary" href="#route">查看进湾路线 <span aria-hidden="true">↓</span></a><button id="replay" type="button">重播开场 <span aria-hidden="true">↻</span></button></div>
+  </div>
+  <div class="hero-foot" data-arrive>
+    <div><strong id="phase">蓝调时刻</strong><span id="scene-time">18:25 · 示意时刻</span></div>
+    <div id="modes" aria-label="切换海岸时刻"><button type="button" data-time="dawn" aria-pressed="false">晨雾</button><button type="button" data-time="blue" aria-pressed="true">蓝调</button><button type="button" data-time="night" aria-pressed="false">夜航</button></div>
+  </div>
+</div>
+</section>
+<section class="route" id="route" aria-labelledby="route-title">
+<header><h2 id="route-title">进湾路线</h2><p>点击三个节点，查看每一段航线靠什么辨认方向。</p></header>
+<div class="route-grid">
+  <div class="route-map">
+    <img src="../art/night-beacon.webp" alt="" loading="lazy">
+    <div class="route-track" aria-hidden="true"></div>
+    <div id="route-tabs" aria-label="航线节点">
+      <button type="button" data-segment="0" aria-pressed="true"><span aria-hidden="true">1</span>外海</button>
+      <button type="button" data-segment="1" aria-pressed="false"><span aria-hidden="true">2</span>航标</button>
+      <button type="button" data-segment="2" aria-pressed="false"><span aria-hidden="true">3</span>湾口</button>
+    </div>
+  </div>
+  <div class="route-note" aria-live="polite"><p id="route-step">第一段</p><h3 id="route-name">外海 · 对准岸线</h3><p id="route-desc">灯塔处在右侧岬角。先辨认岸线的转折，再观察灯光出现的方向。</p></div>
+</div>
+<p class="caption">虚构海岸的视觉演示。</p>
+</section>
+</main>
+<footer id="credits" class="credits"><h2>设计来源</h2><nav aria-label="设计参考"><a href="https://www.douyin.com/video/7700606373981162815">未来奇点原视频 ↗</a><a href="https://github.com/elayadesign/ai-design-skills">Elaya · AI Design Skills ↗</a><a href="https://github.com/elayadesign/ai-design-skills/blob/main/skills/design-to-motion/SKILL.md">Design to Motion ↗</a></nav></footer>
+</body></html>

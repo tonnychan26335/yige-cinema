@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171215">
+  <meta name="description" content="一格造物所原创哥特悬疑样片《见证人》。观看成片，查看 Codex 与本地 MiniMax H3 的完整制作流程。">
+  <title>见证人｜成片与完整工作流 · 一格造物所</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #171215;
+      --cream: #f3eae3;
+      --muted: #cbbcb6;
+      --rose: #eea99e;
+      --line: #65484b;
+      --sans: system-ui, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background: radial-gradient(ellipse 52rem 35rem at 12% 17%, #3e242b 0%, transparent 72%), var(--ground);
+      font: 1rem/1.7 var(--sans);
+    }
+    a { color: inherit; text-underline-offset: .28em; }
+    a:hover { color: var(--rose); }
+    a:focus-visible, video:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    .shell { width: min(71rem, calc(100% - 3.5rem)); margin-inline: auto; }
+    .mast {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem 1rem;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-block: 1.05rem;
+    }
+    .brand { font-weight: 720; text-decoration: none; }
+    .back { font-size: .86rem; color: var(--muted); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+      align-items: center;
+      padding-block: clamp(3rem, 7vw, 6rem) 3.1rem;
+      gap: clamp(1.8rem, 5vw, 4.5rem);
+    }
+    .tools { color: var(--rose); font-weight: 670; font-size: .91rem; margin-bottom: .8rem; }
+    h1 { font: 700 clamp(3.4rem, 8.25vw, 6.5rem)/1 var(--serif); letter-spacing: -.055em; }
+    h1 span {
+      display: block;
+      font-size: .36em;
+      font-weight: 450;
+      letter-spacing: .02em;
+      margin-top: .44em;
+    }
+    .lead { margin-top: 1.35rem; max-width: 23rem; color: var(--muted); }
+    .metadata {
+      display: flex;
+      gap: .1rem 1.1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+      font-size: .85rem;
+    }
+    .metadata strong { color: var(--rose); }
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 1.35rem;
+      padding: .35rem .85rem;
+      border: 1px solid var(--rose);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: .9rem;
+    }
+    .primary:hover { color: var(--ground); background: var(--rose); }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #0b0809;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 48px #10090c99;
+    }
+    figcaption { margin-top: .55rem; color: var(--muted); font-size: .81rem; }
+    .stills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .95rem;
+      padding-bottom: 3rem;
+    }
+    .stills img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .workflow { border-top: 1px solid var(--line); padding-block: 2.4rem 3rem; }
+    h2 { font: 700 clamp(1.95rem, 4.8vw, 3rem)/1.25 var(--serif); margin-bottom: .85rem; }
+    ol { list-style: none; margin: 0; padding: 0; }
+    li {
+      display: grid;
+      grid-template-columns: minmax(10rem, .65fr) minmax(0, 1.35fr);
+      gap: .35rem 2.2rem;
+      padding: 1.1rem .1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    li h3 { font-size: 1.02rem; }
+    li p { color: var(--muted); max-width: 42rem; }
+    footer { padding-block: 0 2rem; font-size: .85rem; color: var(--muted); }
+    @media (max-width: 750px) {
+      .shell { width: calc(100% - 2rem); }
+      .hero { grid-template-columns: 1fr; padding: 2.3rem 0 1.8rem; }
+      h1 { font-size: clamp(3.1rem, 12.8vw, 5rem); }
+      .stills { padding-bottom: 1.9rem; gap: .45rem; }
+      li { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast shell">
+    <a class="brand" href="../index.html">一格造物所</a>
+    <a class="back" href="../index.html#project-minimax-local">返回视频展厅</a>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="film-title">
+      <div>
+        <p class="tools">Codex × MiniMax H3 本地部署</p>
+        <h1 id="film-title">见证人<span lang="en">The Witness</span></h1>
+        <p class="lead">个人独立打磨的原创样片。两位姐妹在暗红教堂对质，一封证词打破沉默。</p>
+        <p class="metadata"><span>30 秒 · 1080p</span><strong>本地生成与后期免费</strong></p>
+        <a class="primary" href="#workflow">看完整工作流 ↓</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="metadata" width="1920" height="1080"
+          poster="../video/mobile/video-the-witness.jpg" src="../video/mobile/video-the-witness.mp4"
+          aria-label="《见证人》中文版成片">
+          <a href="../video/the-witness.mp4?v=original-cut">打开《见证人》成片</a>
+        </video>
+        <figcaption>中文版成片 · 原声回剪版 · <a href="https://www.bilibili.com/video/BV1DqkBzSE9o/" target="_blank" rel="noopener">B 站观看</a> · <a href="../video/the-witness.mp4?v=original-cut">打开原画质</a></figcaption>
+      </figure>
+    </section>
+    <div class="stills">
+      <figure>
+        <img src="../video/the-witness-chapel.jpg" width="768" height="432" alt="暗红教堂全身远景，黑白两位角色隔桌相望" loading="lazy">
+        <figcaption>低机位远景</figcaption>
+      </figure>
+      <figure>
+        <img src="../video/the-witness-envelope.jpg" width="768" height="432" alt="冷灰石桌上，一只手推出封蜡信纸" loading="lazy">
+        <figcaption>递信与切点</figcaption>
+      </figure>
+      <figure>
+        <img src="../video/the-witness-dialogue.jpg" width="768" height="432" alt="身着黑衣与白衣的两个角色在暗处近距离对话" loading="lazy">
+        <figcaption>双人对手戏</figcaption>
+      </figure>
+    </div>
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">完整制作工作流</h2>
+      <ol>
+        <li><h3>故事与分镜</h3><p>用 Codex 从一场对质写到八个镜头。定好远景、中景、越肩和双人特写，逐镜标出台词、视线和递信动作。</p></li>
+        <li><h3>人物、场景与关键帧</h3><p>用 ImageGen 做两套角色和教堂资产。从暗版教堂与已认可的片段取光线参考，补帧时对照原镜和相邻镜头的肤质、衣料和桌面。</p></li>
+        <li><h3>MiniMax H3 本地生成</h3><p>在本机 ComfyUI 生成逐镜画面和原声。按镜头使用角色参考、首尾帧或对白引导，核对人物一致性、景别和口型。</p></li>
+        <li><h3>剪辑与画面精修</h3><p>用 FFmpeg 和本地脚本处理剪辑、影调与局部修补。保留低机位全身远景，统一推信前后的冷灰暗光，检查沉默段口型和末镜视线。</p></li>
+        <li><h3>对白、音效与混音</h3><p>分离原轨，按需用本地 VoiceStudio 补配。成片换回黎霁原对白，保留教堂底噪，删去递信处突兀的音效。复核声画后导出 30 秒横版。</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="shell">
+    <p>免费指本片的本地 H3 推理、补配与剪辑后期，无按次生成或付费渲染 API 费用。Codex 和 ImageGen 的使用按各自服务条件。</p>
+  </footer>
+</body>
+</html>

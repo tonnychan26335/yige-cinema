@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" aria-labelledby="title desc" role="img">
+<title id="title">Relay Workbench · synthetic preview</title><desc id="desc">Three columns mark roles, a handoff timeline and review progress. No live project data is shown.</desc>
+<rect width="960" height="600" fill="#0c2929"/><path d="M0 488 Q280 421 583 516 T960 491 V600 H0Z" fill="#153934"/>
+<g font-family="Segoe UI, sans-serif"><text x="70" y="82" fill="#a4dbc6" font-size="15" font-weight="700" letter-spacing="2">OPEN-SOURCE PREVIEW / WINDOWS</text><text x="70" y="134" fill="#f3fcf7" font-size="50" font-weight="700">Relay Workbench</text>
+<rect x="69" y="169" width="823" height="343" rx="20" fill="#eef7f0"/><path d="M69 189Q69 169 89 169H872Q892 169 892 189V211H69Z" fill="#d9ebe1"/>
+<circle cx="94" cy="190" r="4" fill="#3a8b72"/><circle cx="108" cy="190" r="4" fill="#73a58f"/><circle cx="122" cy="190" r="4" fill="#98bca9"/>
+<text x="842" y="195" text-anchor="end" fill="#225d4a" font-size="11" font-weight="700" letter-spacing="1">LOCAL DEMO</text>
+<path d="M231 211V512M692 211V512" stroke="#c5dcd0"/>
+<g fill="#305b4c" font-size="13" font-weight="700" letter-spacing="1"><text x="92" y="249">ROLES</text><text x="255" y="249">HANDOFF ROOM</text><text x="714" y="249">STATUS</text></g>
+<rect x="91" y="271" width="121" height="32" rx="7" fill="#d4eade"/><rect x="91" y="315" width="121" height="32" rx="7" fill="#e3eee7"/><rect x="91" y="359" width="121" height="32" rx="7" fill="#e3eee7"/>
+<g fill="#254b40" font-size="13"><text x="104" y="292">Editing</text><text x="104" y="336">Audio</text><text x="104" y="380">Music</text></g>
+<path d="M269 286v164" stroke="#b2ccbf" stroke-width="2"/><circle cx="269" cy="293" r="8" fill="#287a61"/><circle cx="269" cy="361" r="8" fill="#bf873d"/><circle cx="269" cy="429" r="8" fill="#7669a2"/>
+<rect x="287" y="273" width="373" height="47" rx="9" fill="#daeee2"/><rect x="287" y="341" width="373" height="47" rx="9" fill="#f7ead4"/><rect x="287" y="409" width="373" height="47" rx="9" fill="#e9e5f5"/>
+<g fill="#243b34" font-size="15" font-weight="600"><text x="305" y="302">Send a handoff</text><text x="305" y="370">Audio and music work in parallel</text><text x="305" y="438">Review before export</text></g>
+<g fill="#426154" font-size="12"><text x="714" y="290">Five-second sample</text><text x="714" y="352">Tasks with evidence</text><text x="714" y="415">Human approval</text></g>
+<rect x="714" y="306" width="142" height="7" rx="3.5" fill="#c7ddd0"/><rect x="714" y="306" width="118" height="7" rx="3.5" fill="#41866f"/><rect x="714" y="366" width="142" height="7" rx="3.5" fill="#c7ddd0"/><rect x="714" y="366" width="83" height="7" rx="3.5" fill="#41866f"/><rect x="714" y="430" width="142" height="7" rx="3.5" fill="#c7ddd0"/><rect x="714" y="430" width="54" height="7" rx="3.5" fill="#7669a2"/>
+<text x="70" y="561" fill="#b5daca" font-size="15" letter-spacing="1">ILLUSTRATIVE SAMPLE · NO LIVE PROJECT DATA</text></g></svg>

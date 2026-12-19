@@ -1,0 +1,31 @@
+/* The masthead takes the screened image with it, even when the reel is below it. */
+.exhibit-header[data-film-glass]{isolation:isolate;background:#111926;box-shadow:0 6px 24px #05081062;border-bottom:1px solid #cad5dd25}
+.exhibit-header[data-film-glass]>.shell.nav{position:relative;z-index:1}
+.mast-atmosphere{position:absolute;inset:0;z-index:-1;contain:paint;pointer-events:none;overflow:hidden;background:#0d1621}
+.mast-atmosphere .mast-look{position:absolute;inset:-22px -18px;background-position:center 49%;background-size:cover;background-repeat:no-repeat;transform:scale(1.08);filter:blur(18px) saturate(1.28) brightness(.93);opacity:0;transition:opacity .32s ease}
+.mast-look.short{background-image:url("keynote/opening.webp");background-position:50% 59%}
+.mast-look.long{background-image:url("keynote/long-premiere.webp");background-position:66% 52%}
+.mast-look.witness{background-image:url("keynote/witness.webp");background-position:60% 49%}
+.mast-look.xiaomian{background-image:url("keynote/xiaomian-stage.webp");background-position:62% 41%}
+.mast-look.claude-wow{background-image:url("keynote/claude-wow-stage.webp");background-position:50% 42%}
+[data-film-glass="short"] .mast-look.short,[data-film-glass="long"] .mast-look.long,[data-film-glass="witness"] .mast-look.witness,[data-film-glass="xiaomian"] .mast-look.xiaomian,[data-film-glass="claude-wow"] .mast-look.claude-wow{opacity:.9}
+.mast-atmosphere::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#070b13b8 0%,#10172448 48%,#0a0c15c0 100%),linear-gradient(180deg,#1823371f 0%,#080e1c85 100%);transition:opacity .26s ease}
+.exhibit-header[data-film-peek="true"] .mast-atmosphere::after{opacity:.79}
+.exhibit-header[data-film-glass] :is(.word,.exhibit-links a,.reference-nav){text-shadow:0 1px 4px #030711f0}
+.exhibit-header[data-film-glass] .exhibit-links a[aria-current="location"]{background:#ffb49c27}
+.exhibit-header[data-film-glass] .reference-nav{background:#0b101977}
+@media(max-width:640px){.mast-atmosphere .mast-look{filter:blur(15px) saturate(1.22) brightness(.94)}.mast-atmosphere::after{background:linear-gradient(95deg,#090e18af,#0b13205e 52%,#080c15a0),linear-gradient(180deg,#13203322,#060b1282)}}
+@media(prefers-reduced-motion:reduce){.mast-atmosphere .mast-look,.mast-atmosphere::after{transition:none!important}}
+/* Preserve the geometry of the watch and let the left text sit on dark rain. */
+.cinema-opening:has(.hero[data-focus="long"]){--light:#ffdaa3;--look:58% 45%;background:#0a1119}
+.cinema-opening:has(.hero[data-focus="long"]) .cinema-picture{background:#0c1720 url("keynote/opening.webp") 46% 33%/cover no-repeat}
+.cinema-opening:has(.hero[data-focus="long"]) .cinema-picture #hero-cover{inset:0 0 auto auto;width:min(79%,1420px);height:clamp(430px,66svh,750px);object-position:center 47%;object-fit:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 25%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
+.cinema-opening:has(.hero[data-focus="long"]) .cinema-picture::after{background:linear-gradient(90deg,#080d16ed 0%,#080d16ce 23%,#080d1666 48%,#0b0e1418 81%,#0b0e1436 100%),linear-gradient(180deg,#070c1519,#070c1500 48%,#080d16d2 77%,#080a0f 100%)}
+.cinema-opening .hero[data-focus="long"] h1,.cinema-opening .hero[data-focus="long"] .concept,.cinema-opening .hero[data-focus="long"] .en{text-shadow:0 3px 16px #020711d9}
+.long-cover{background:#13212b url("keynote/long-premiere.webp") 56% 48%/cover no-repeat}
+.long-cover img{object-position:center 51%}
+@media(max-width:740px){
+ .cinema-opening:has(.hero[data-focus="long"]) .cinema-picture #hero-cover{width:100%;height:clamp(250px,70vw,450px);object-position:53% 44%;mask-image:linear-gradient(180deg,#000 65%,transparent 100%);mask-composite:add}
+ .cinema-opening:has(.hero[data-focus="long"]) .cinema-picture::after{background:linear-gradient(90deg,#050c16d9 0%,#050c167d 45%,#050c161a 95%),linear-gradient(180deg,#07101914 0%,#07101919 28%,#080e18bf 60%,#080a0f 100%)}
+ .cinema-opening .hero[data-focus="long"] .heroBody{padding-top:clamp(125px,22svh,210px)}
+}
