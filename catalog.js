@@ -19,8 +19,13 @@ function compactVideoPath(entry) {
   return entry.mobile ? originalOrigin+'video/mobile/'+entry.id : '';
 }
 
+function bilibiliUrl(entry) {
+  return /^BV[0-9A-Za-z]{10}$/.test(entry.bilibili || '') ? 'https://www.bilibili.com/video/'+entry.bilibili+'/' : '';
+}
+
 function bilibiliLink(entry) {
-  return entry.bilibili ? link('B 站看成片','https://www.bilibili.com/video/'+entry.bilibili+'/','data-playback="bilibili"') : '';
+  const url=bilibiliUrl(entry);
+  return url ? link('去 B 站观看',url,'data-playback="bilibili"') : '';
 }
 
 function renderVideo(entry) {
@@ -47,7 +52,7 @@ function renderVideo(entry) {
   }
   function showSlowPlayback() {
     clearWait();
-    showStatus(entry.bilibili ? '视频加载较慢。可点「B 站看成片」继续观看。' : '视频加载较慢。可点「直接打开视频」继续观看。');
+    showStatus(entry.bilibili ? '视频加载较慢。可点「B 站看成片」继续观看。' : '站内备用播放暂时不可用，B 站入口仍待核实。');
   }
   function waitForPlayback() {
     if (waitTimer || !video.isConnected) return;
@@ -83,7 +88,9 @@ function card(entry,groupId) {
   } else {
     const compact = compactVideoPath(entry);
     const cover = '<img src="'+(entry.thumb || entry.image)+'" alt="" loading="lazy" decoding="async">'+(entry.cover?'<span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span>':'')+(entry.type==='video'?'<span class="play-hint" aria-hidden="true"></span>':'');
-    if (entry.type === 'web' || entry.type === 'ppt') {
+    if (entry.type === 'video' && bilibiliUrl(entry)) {
+      visual = '<a class="screen" href="'+bilibiliUrl(entry)+'" target="_blank" rel="noopener" data-playback="bilibili" aria-label="B 站观看 '+entry.title+'">'+cover+'</a>';
+    } else if (entry.type === 'web' || entry.type === 'ppt') {
       visual = '<a class="screen '+(entry.type==='web'?'photo':'')+'" href="'+(entry.preview||entry.url)+'" target="_blank" rel="noopener" aria-label="打开'+entry.title+'">'+cover+'</a>';
     } else {
       visual = '<button type="button" class="screen '+(entry.cls||'')+'" data-view="'+entry.id+'" aria-label="查看'+entry.title+'">'+cover+'</button>';
@@ -93,9 +100,9 @@ function card(entry,groupId) {
   if (entry.type === 'web') primary=link(entry.action||'打开演示',entry.url);
   if (entry.type === 'ppt') primary=(entry.live?link('播放网页演示',entry.live):'')+link('查看封面',entry.image);
   if (entry.type === 'art') primary=button(entry.action||(entry.cover?'查看封面':'查看原图'),'view',entry.id);
-  if (entry.type === 'video') primary=button(entry.newFull||entry.bilibili?'站内看成片':'站内播放','view',entry.id)+bilibiliLink(entry);
+  if (entry.type === 'video') primary=bilibiliLink(entry) || button('站内备用播放','view',entry.id)+'<span class="group-note">B 站入口待核实</span>';
   return '<article class="product" data-entry="'+entry.id+'" data-type="'+entry.type+'" data-group="'+groupId+'"><div class="display-frame">'+visual+'</div>'+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
-    (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选参考','choose',entry.id,'choose')+'</div></div></article>';
+    (entry.extra && !(entry.type==='video' && /\.mp4(?:[?#]|$)/i.test(entry.extra[0]))?link(entry.extra[1],entry.extra[0]):'')+button('选参考','choose',entry.id,'choose')+'</div></div></article>';
 }
 const videoCredit = '选题、口播、剪辑、成片与发布均由本人完成。';
 const videoCredits = new Map([...workGroups, ...videoGroups].flatMap(group =>
@@ -180,8 +187,7 @@ function openPreview(entry) {
   const compact = compactVideoPath(entry);
   actions.innerHTML = bilibiliLink(entry)+button('选参考','choose',entry.id);
   if (entry.type === 'video') {
-    actions.innerHTML += link('直接打开视频',compact ? compact+'.mp4' : entry.url);
-    if (compact) actions.innerHTML += link('备用视频',entry.url);
+    if (!bilibiliUrl(entry)) actions.innerHTML += '<span class="group-note">B 站入口待核实</span>';
   } else if (entry.type === 'art' && !entry.gallery && !entry.cover) {
     actions.innerHTML += link('打开原图',entry.image);
   }
